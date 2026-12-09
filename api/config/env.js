@@ -7,6 +7,8 @@ dotenv.config();
 const nodeEnv = process.env.NODE_ENV || 'development';
 const isQa = nodeEnv === 'qa';
 
+const isProduction = nodeEnv === 'production';
+
 function sanitizeMongoUri(raw) {
   const val = String(raw || '').trim();
   if (!val || /^mongodb(\+srv)?:\/\/[^/]*:$/i.test(val)) {
@@ -16,8 +18,10 @@ function sanitizeMongoUri(raw) {
 }
 
 const rawMongoUri = isQa
-  ? process.env.MONGODB_URI_QA || process.env.MONGODB_URI || ''
-  : process.env.MONGODB_URI_DEV || process.env.MONGODB_URI || '';
+  ? process.env.MONGODB_URI_QA || process.env.MONGODB_URI || process.env.MONGO_URL || ''
+  : isProduction
+    ? process.env.MONGODB_URI_PROD || process.env.MONGODB_URI || process.env.MONGO_URL || ''
+    : process.env.MONGODB_URI_DEV || process.env.MONGODB_URI || process.env.MONGO_URL || '';
 const mongoUri = sanitizeMongoUri(rawMongoUri);
 
 const rawDataPath = isQa
@@ -30,7 +34,9 @@ const mongoDataPath =
 
 const mongoDbName = isQa
   ? process.env.MONGO_DB_QA || 'appcenar_qa'
-  : process.env.MONGO_DB_DEV || 'appcenar_dev';
+  : isProduction
+    ? process.env.MONGO_DB_PROD || process.env.MONGO_DB_NAME || 'appcenar_prod'
+    : process.env.MONGO_DB_DEV || 'appcenar_dev';
 
 // Keep JWT and cookie secrets in server memory when not explicitly provided
 const runtimeJwtSecret = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
@@ -40,12 +46,16 @@ const resolvedPort =
     ? Number(process.env.DEFAULT_APP_PORT || 3000)
     : Number(process.env.PORT || process.env.DEFAULT_APP_PORT || 3000);
 
+const railwayPublicUrl = process.env.RAILWAY_PUBLIC_DOMAIN
+  ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+  : '';
+
 export const env = {
   nodeEnv,
   port: resolvedPort,
-  apiPort: Number(process.env.API_PORT || 4000),
-  appPort: Number(process.env.APP_PORT || 5173),
-  appUrl: process.env.APP_URL || `http://localhost:${resolvedPort}`,
+  apiPort: Number(process.env.API_PORT || (isProduction ? process.env.PORT : '') || 4000),
+  appPort: Number(process.env.APP_PORT || (isProduction ? process.env.PORT : '') || 5173),
+  appUrl: process.env.APP_URL || railwayPublicUrl || `http://localhost:${resolvedPort}`,
   apiBaseUrl: process.env.API_BASE_URL || `http://127.0.0.1:${resolvedPort}/api`,
   mongoUri,
   mongoDataPath: path.resolve(process.cwd(), mongoDataPath),
