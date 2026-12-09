@@ -1,0 +1,6 @@
+{
+  "name": "AppCenar",
+  "description": "Plataforma de pedidos y delivery de comercios con API REST MVC y aplicación web por roles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

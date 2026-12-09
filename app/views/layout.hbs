@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{#if title}}{{title}} | AppCenar{{else}}AppCenar{{/if}}</title>
+    <meta
+      name="description"
+      content="Plataforma AppCenar para control de pedidos de deliveries a comercios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    {{#if currentUser}}
+      {{> navbar}}
+    {{/if}}
+
+    <main>
+      {{#if flash}}
+        <div class="container mt-3">
+          <div class="alert alert-{{flash.type}} alert-dismissible fade show" role="alert">
+            {{flash.message}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+          </div>
+        </div>
+      {{/if}}
+
+      {{{body}}}
+    </main>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

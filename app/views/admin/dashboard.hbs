@@ -1,0 +1,93 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">Dashboard Administrativo</h1>
+    <p class="small text-secondary mb-0">Indicadores globales de pedidos, usuarios y catálogo de AppCenar.</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-4">
+      <div class="app-surface-card p-4 h-100">
+        <div class="small text-secondary fw-semibold mb-1">Pedidos registrados</div>
+        <div class="display-6 fw-bold font-mono-num mb-2">{{metrics.totalOrders}}</div>
+        <div class="small text-primary fw-semibold">Pedidos de hoy: <span class="font-mono-num">{{metrics.todayOrders}}</span></div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="app-surface-card p-4 h-100">
+        <div class="small text-secondary fw-semibold mb-1">Comercios</div>
+        <div class="d-flex gap-4 align-items-baseline mt-2">
+          <div>
+            <div class="h3 fw-bold font-mono-num text-success mb-0">{{metrics.commerces.active}}</div>
+            <div class="small text-secondary">Activos</div>
+          </div>
+          <div>
+            <div class="h3 fw-bold font-mono-num text-danger mb-0">{{metrics.commerces.inactive}}</div>
+            <div class="small text-secondary">Inactivos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="app-surface-card p-4 h-100">
+        <div class="small text-secondary fw-semibold mb-1">Clientes</div>
+        <div class="d-flex gap-4 align-items-baseline mt-2">
+          <div>
+            <div class="h3 fw-bold font-mono-num text-success mb-0">{{metrics.clients.active}}</div>
+            <div class="small text-secondary">Activos</div>
+          </div>
+          <div>
+            <div class="h3 fw-bold font-mono-num text-danger mb-0">{{metrics.clients.inactive}}</div>
+            <div class="small text-secondary">Inactivos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="app-surface-card p-4 h-100">
+        <div class="small text-secondary fw-semibold mb-1">Repartidores (Delivery)</div>
+        <div class="d-flex gap-4 align-items-baseline mt-2">
+          <div>
+            <div class="h3 fw-bold font-mono-num text-success mb-0">{{metrics.deliveries.active}}</div>
+            <div class="small text-secondary">Activos</div>
+          </div>
+          <div>
+            <div class="h3 fw-bold font-mono-num text-danger mb-0">{{metrics.deliveries.inactive}}</div>
+            <div class="small text-secondary">Inactivos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="app-surface-card p-4 h-100">
+        <div class="small text-secondary fw-semibold mb-1">Productos creados</div>
+        <div class="display-6 fw-bold font-mono-num mb-2">{{metrics.totalProducts}}</div>
+        <div class="small text-secondary">Catálogo consolidado de comercios</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <a href="/admin/clients" class="app-surface-card app-surface-interactive p-3 d-block text-decoration-none text-dark">
+        <div class="fw-bold">Listado de clientes</div>
+        <div class="small text-secondary">Consultar y gestionar estado de clientes</div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="/admin/deliveries" class="app-surface-card app-surface-interactive p-3 d-block text-decoration-none text-dark">
+        <div class="fw-bold">Listado de delivery</div>
+        <div class="small text-secondary">Consultar disponibilidad y entregas completadas</div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="/admin/commerces" class="app-surface-card app-surface-interactive p-3 d-block text-decoration-none text-dark">
+        <div class="fw-bold">Listado de comercios</div>
+        <div class="small text-secondary">Supervisar horarios y estado operativo</div>
+      </a>
+    </div>
+  </div>
+</div>

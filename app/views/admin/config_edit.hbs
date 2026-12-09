@@ -1,0 +1,36 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="app-surface-card p-4">
+        <h1 class="h4 fw-bold mb-2">Editar configuración: {{config.key}}</h1>
+        <p class="small text-secondary mb-3">{{config.description}}</p>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        <form method="POST" action="/admin/configurations/{{config.key}}/edit" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="value" class="form-label small fw-semibold">Valor</label>
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              id="value"
+              name="value"
+              value="{{form.value}}"
+              class="form-control font-mono-num"
+              required
+            />
+          </div>
+
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/admin/configurations" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-app-primary px-4">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

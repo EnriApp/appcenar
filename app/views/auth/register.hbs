@@ -1,0 +1,61 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="app-surface-card p-4 p-md-5">
+        <h1 class="h4 fw-bold mb-1">Registro de Cliente o Delivery</h1>
+        <p class="small text-secondary mb-4">Tu cuenta se creará en estado inactivo hasta confirmar tu correo.</p>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        <form method="POST" action="/register" enctype="multipart/form-data" class="row g-3" novalidate>
+          <div class="col-md-6">
+            <label for="firstName" class="form-label small fw-semibold">Nombre</label>
+            <input type="text" id="firstName" name="firstName" value="{{form.firstName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="lastName" class="form-label small fw-semibold">Apellido</label>
+            <input type="text" id="lastName" name="lastName" value="{{form.lastName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label small fw-semibold">Teléfono</label>
+            <input type="text" id="phone" name="phone" value="{{form.phone}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label small fw-semibold">Correo electrónico</label>
+            <input type="email" id="email" name="email" value="{{form.email}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="userName" class="form-label small fw-semibold">Nombre de usuario</label>
+            <input type="text" id="userName" name="userName" value="{{form.userName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="role" class="form-label small fw-semibold">Rol</label>
+            <select id="role" name="role" class="form-select" required>
+              <option value="Client" {{#if (eq form.role 'Client')}}selected{{/if}}>Cliente</option>
+              <option value="Delivery" {{#if (eq form.role 'Delivery')}}selected{{/if}}>Delivery</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="profilePhoto" class="form-label small fw-semibold">Foto de perfil</label>
+            <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="password" class="form-label small fw-semibold">Contraseña</label>
+            <input type="password" id="password" name="password" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="confirmPassword" class="form-label small fw-semibold">Confirmar contraseña</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required />
+          </div>
+
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/login" class="btn btn-outline-secondary">Volver al login</a>
+            <button type="submit" class="btn btn-app-primary px-4">Registrarse</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

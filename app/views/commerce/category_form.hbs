@@ -1,0 +1,30 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="app-surface-card p-4">
+        <h1 class="h4 fw-bold mb-3">{{#if isEdit}}Editar categoría{{else}}Crear categoría{{/if}}</h1>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        <form method="POST" action="{{actionUrl}}" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="name" class="form-label small fw-semibold">Nombre de la categoría</label>
+            <input type="text" id="name" name="name" value="{{form.name}}" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="description" class="form-label small fw-semibold">Descripción</label>
+            <textarea id="description" name="description" rows="3" class="form-control" required>{{form.description}}</textarea>
+          </div>
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/commerce/categories" class="btn btn-outline-secondary">Volver atrás</a>
+            <button type="submit" class="btn btn-app-primary px-4">
+              {{#if isEdit}}Guardar categoría{{else}}Crear categoría{{/if}}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

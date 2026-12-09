@@ -1,0 +1,19 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="app-surface-card p-4 text-center">
+        <h1 class="h4 fw-bold text-danger mb-3">
+          ¿Está seguro que desea eliminar este tipo de comercio y todos los comercios asociado a este tipo?
+        </h1>
+        <p class="text-secondary small mb-4">
+          Tipo: <strong>{{commerceType.name}}</strong> ({{commerceType.commerceCount}} comercios asociados serán eliminados de forma permanente junto con sus productos y pedidos).
+        </p>
+
+        <form method="POST" action="/admin/commerce-types/{{commerceType.id}}/delete" class="d-flex justify-content-center gap-3">
+          <a href="/admin/commerce-types" class="btn btn-outline-secondary px-4">Cancelar</a>
+          <button type="submit" class="btn btn-danger px-4">Aceptar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

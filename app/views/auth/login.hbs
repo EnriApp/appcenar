@@ -1,0 +1,115 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="text-center mb-4">
+        <span
+          class="d-inline-flex align-items-center justify-content-center rounded-3 text-white mb-2"
+          style="width: 48px; height: 48px; background-color: var(--app-accent);"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <h1 class="h2 fw-bold mb-1">AppCenar</h1>
+        <p class="text-secondary small mb-0">Plataforma de pedidos y entregas a domicilio</p>
+      </div>
+
+      {{#if needsAdminSetup}}
+        <div class="app-surface-card p-4 mb-4 border-danger-subtle">
+          <h2 class="h5 fw-bold mb-2">Configuración inicial requerida</h2>
+          <p class="small text-secondary mb-3">
+            Define la contraseña inicial para acceder como administrador principal (<code>admin</code>) y las cuentas de demostración.
+          </p>
+
+          {{#if bootstrapError}}
+            <div class="alert alert-danger py-2 small">{{bootstrapError}}</div>
+          {{/if}}
+
+          <form method="POST" action="/bootstrap-admin" class="row g-3" novalidate>
+            <div class="col-12">
+              <label for="bootPassword" class="form-label small fw-semibold">Contraseña inicial</label>
+              <input type="password" id="bootPassword" name="password" class="form-control" required />
+            </div>
+            <div class="col-12">
+              <label for="bootConfirm" class="form-label small fw-semibold">Confirmar contraseña</label>
+              <input type="password" id="bootConfirm" name="confirmPassword" class="form-control" required />
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="applyDemo"
+                  name="applyToDemoAccounts"
+                  value="true"
+                  checked
+                />
+                <label class="form-check-label small" for="applyDemo">
+                  Aplicar también a las cuentas demo (cliente, delivery, comercios)
+                </label>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-app-primary w-100">Guardar acceso inicial</button>
+            </div>
+          </form>
+        </div>
+      {{/if}}
+
+      <div class="app-surface-card p-4">
+        <h2 class="h5 fw-bold mb-3">Iniciar sesión</h2>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        <form method="POST" action="/login" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="identifier" class="form-label small fw-semibold">Correo o nombre de usuario</label>
+            <input
+              type="text"
+              id="identifier"
+              name="identifier"
+              value="{{form.identifier}}"
+              class="form-control"
+              placeholder="usuario o correo@ejemplo.com"
+              required
+            />
+          </div>
+
+          <div class="col-12">
+            <label for="password" class="form-label small fw-semibold">Contraseña</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Ingresa tu contraseña"
+              required
+            />
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-app-primary w-100 py-2">Iniciar sesión</button>
+          </div>
+        </form>
+
+        <hr class="my-4" />
+
+        <div class="d-grid gap-2">
+          <a href="/register" class="btn btn-outline-secondary btn-sm">
+            Registrarse como Cliente o Delivery
+          </a>
+          <a href="/register/commerce" class="btn btn-outline-secondary btn-sm">
+            Registrarse como Comercio
+          </a>
+          <a href="/forgot-password" class="btn btn-link btn-sm text-decoration-none text-danger">
+            Restablecer contraseña
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

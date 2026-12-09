@@ -1,0 +1,100 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <a href="/client/commerces?typeId={{commerce.commerceTypeId}}" class="btn btn-sm btn-outline-secondary mb-3">
+      Volver al listado de comercios
+    </a>
+    <div class="app-surface-card p-3 d-flex align-items-center gap-3">
+      <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 64px; height: 64px;">
+        {{#if (safeImgUrl commerce.logo)}}
+          <img src="{{safeImgUrl commerce.logo}}" alt="{{commerce.name}}" class="w-100 h-100 object-fit-cover" />
+        {{/if}}
+      </div>
+      <div>
+        <h1 class="h4 fw-bold mb-0">{{commerce.name}}</h1>
+        <div class="small text-secondary">{{commerce.commerceTypeName}} · {{commerce.openingTime}} - {{commerce.closingTime}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      {{#if categories.length}}
+        {{#each categories}}
+          <div class="mb-4">
+            <h2 class="h5 fw-bold mb-1">{{name}}</h2>
+            <p class="small text-secondary mb-3">{{description}}</p>
+
+            <div class="row g-3">
+              {{#each products}}
+                <div class="col-md-6">
+                  <div class="app-surface-card p-3 h-100 d-flex justify-content-between gap-3">
+                    <div class="d-flex flex-column justify-content-between flex-grow-1 min-w-0">
+                      <div>
+                        <div class="fw-bold mb-1">{{name}}</div>
+                        <p class="small text-secondary mb-2">{{description}}</p>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-between gap-2 pt-1">
+                        <span class="fw-bold font-mono-num">{{formatCurrency price}}</span>
+                        {{#if inCart}}
+                          <span class="small text-success fw-semibold">En tu pedido</span>
+                        {{else}}
+                          <form method="POST" action="/client/commerces/{{../../commerce.id}}/cart/add" class="m-0">
+                            <input type="hidden" name="productId" value="{{id}}" />
+                            <button type="submit" class="btn btn-sm btn-app-primary">Agregar</button>
+                          </form>
+                        {{/if}}
+                      </div>
+                    </div>
+                    <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 90px; height: 90px;">
+                      {{#if (safeImgUrl photo)}}
+                        <img src="{{safeImgUrl photo}}" alt="{{name}}" class="w-100 h-100 object-fit-cover" />
+                      {{/if}}
+                    </div>
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          </div>
+        {{/each}}
+      {{else}}
+        <div class="app-surface-card p-4 text-center text-secondary">
+          Este comercio aún no tiene productos activos disponibles.
+        </div>
+      {{/if}}
+    </div>
+
+    <div class="col-lg-4">
+      <div class="app-surface-card p-4 sticky-top" style="top: 84px;">
+        <h2 class="h5 fw-bold mb-3">Mi pedido</h2>
+
+        {{#if cartItems.length}}
+          <div class="d-flex flex-column gap-2 mb-3">
+            {{#each cartItems}}
+              <div class="d-flex align-items-center justify-content-between gap-2 pb-2 border-bottom">
+                <div class="small fw-medium min-w-0 text-truncate">{{productName}}</div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                  <form method="POST" action="/client/commerces/{{../commerce.id}}/cart/remove" class="m-0">
+                    <input type="hidden" name="productId" value="{{productId}}" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">Eliminar</button>
+                  </form>
+                  <span class="small fw-semibold font-mono-num">{{formatCurrency unitPrice}}</span>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center fw-bold mb-3">
+            <span>Subtotal</span>
+            <span class="font-mono-num">{{formatCurrency subtotal}}</span>
+          </div>
+
+          <a href="/client/checkout" class="btn btn-app-primary w-100">Continuar</a>
+        {{else}}
+          <div class="text-center py-4 text-secondary small">
+            Tu pedido está vacío. Agrega productos del catálogo para continuar.
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

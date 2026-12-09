@@ -1,0 +1,16 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="app-surface-card p-4 text-center">
+        <h1 class="h5 fw-bold mb-3">¿Está seguro que desea eliminar esta categoría?</h1>
+        <p class="small text-secondary mb-4">{{category.name}} — {{category.description}}</p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="/commerce/categories" class="btn btn-outline-secondary px-4">Cancelar</a>
+          <form method="POST" action="/commerce/categories/{{category.id}}/delete" class="m-0">
+            <button type="submit" class="btn btn-danger px-4">Aceptar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

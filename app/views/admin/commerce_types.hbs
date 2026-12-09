@@ -1,0 +1,91 @@
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h4 fw-bold mb-1">Mantenimiento de tipos de comercios</h1>
+      <p class="small text-secondary mb-0">Total registrados: <span class="fw-semibold font-mono-num">{{pagination.totalCount}}</span></p>
+    </div>
+    <a href="/admin/commerce-types/create" class="btn btn-app-primary">+ Nuevo tipo de comercio</a>
+  </div>
+
+  <form method="GET" action="/admin/commerce-types" class="app-surface-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label for="search" class="form-label small fw-semibold mb-1">Buscar</label>
+        <input type="text" id="search" name="search" value="{{filters.search}}" class="form-control form-control-sm" placeholder="Nombre o descripción..." />
+      </div>
+      <div class="col-md-2">
+        <label for="hasCommerces" class="form-label small fw-semibold mb-1">Comercios</label>
+        <select id="hasCommerces" name="hasCommerces" class="form-select form-select-sm">
+          <option value="">Todos</option>
+          <option value="true" {{#if (eq filters.hasCommerces 'true')}}selected{{/if}}>Con comercios</option>
+          <option value="false" {{#if (eq filters.hasCommerces 'false')}}selected{{/if}}>Sin comercios</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="sortBy" class="form-label small fw-semibold mb-1">Ordenar por</label>
+        <select id="sortBy" name="sortBy" class="form-select form-select-sm">
+          <option value="name" {{#if (eq filters.sortBy 'name')}}selected{{/if}}>Nombre</option>
+          <option value="commerceCount" {{#if (eq filters.sortBy 'commerceCount')}}selected{{/if}}>Cant. comercios</option>
+          <option value="createdAt" {{#if (eq filters.sortBy 'createdAt')}}selected{{/if}}>Fecha creación</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="sortDirection" class="form-label small fw-semibold mb-1">Dirección</label>
+        <select id="sortDirection" name="sortDirection" class="form-select form-select-sm">
+          <option value="ASC" {{#if (eq filters.sortDirection 'ASC')}}selected{{/if}}>Ascendente</option>
+          <option value="DESC" {{#if (eq filters.sortDirection 'DESC')}}selected{{/if}}>Descendente</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-sm btn-app-primary w-100">Filtrar</button>
+        <a href="/admin/commerce-types" class="btn btn-sm btn-outline-secondary">Limpiar</a>
+      </div>
+    </div>
+  </form>
+
+  {{#if commerceTypes.length}}
+    <div class="d-flex flex-column gap-3">
+      {{#each commerceTypes}}
+        <div class="app-surface-card p-3 d-flex justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3 min-w-0">
+            <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 56px; height: 56px;">
+              {{#if (safeImgUrl icon)}}
+                <img src="{{safeImgUrl icon}}" alt="{{name}}" class="w-100 h-100 object-fit-cover" />
+              {{/if}}
+            </div>
+            <div class="min-w-0">
+              <div class="fw-bold text-truncate">{{name}}</div>
+              <div class="small text-secondary text-truncate">{{description}}</div>
+              <div class="small text-primary fw-semibold">{{commerceCount}} comercios asociados</div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 flex-shrink-0">
+            <a href="/admin/commerce-types/{{id}}/edit" class="btn btn-sm btn-outline-primary">Editar</a>
+            <a href="/admin/commerce-types/{{id}}/delete" class="btn btn-sm btn-outline-danger">Eliminar</a>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    {{#if (gt pagination.totalPages 1)}}
+      <nav class="mt-4 d-flex justify-content-between align-items-center" aria-label="Paginación">
+        <span class="small text-secondary">
+          Página {{pagination.page}} de {{pagination.totalPages}}
+        </span>
+        <div class="d-flex gap-2">
+          {{#if pagination.prevUrl}}
+            <a href="{{pagination.prevUrl}}" class="btn btn-sm btn-outline-secondary">Anterior</a>
+          {{/if}}
+          {{#if pagination.nextUrl}}
+            <a href="{{pagination.nextUrl}}" class="btn btn-sm btn-outline-secondary">Siguiente</a>
+          {{/if}}
+        </div>
+      </nav>
+    {{/if}}
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No se encontraron tipos de comercios.
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,67 @@
+<div class="container py-4">
+  <div class="mb-3">
+    <a href="/commerce/orders" class="btn btn-sm btn-outline-secondary">Volver atrás</a>
+  </div>
+
+  <div class="app-surface-card p-4 mx-auto" style="max-width: 720px;">
+    <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
+      <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 56px; height: 56px;">
+        {{#if (safeImgUrl order.commerceLogo)}}
+          <img src="{{safeImgUrl order.commerceLogo}}" alt="{{order.commerceName}}" class="w-100 h-100 object-fit-cover" />
+        {{/if}}
+      </div>
+      <div>
+        <h1 class="h5 fw-bold mb-0">{{order.commerceName}}</h1>
+        <div class="small">
+          <span class="{{statusClass order.status}}">{{statusLabel order.status}}</span>
+          <span class="text-secondary"> · {{formatDateTime order.createdAt}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3 small text-secondary">
+      <strong>Cliente:</strong> {{order.clientName}}
+      {{#if order.deliveryName}}
+        <span class="ms-3"><strong>Delivery:</strong> {{order.deliveryName}}</span>
+      {{/if}}
+    </div>
+
+    <h2 class="h6 fw-bold mb-3">El pedido</h2>
+    <div class="d-flex flex-column gap-3 mb-4">
+      {{#each order.items}}
+        <div class="d-flex align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-2 overflow-hidden bg-light flex-shrink-0" style="width: 48px; height: 48px;">
+              {{#if (safeImgUrl productPhoto)}}
+                <img src="{{safeImgUrl productPhoto}}" alt="{{productName}}" class="w-100 h-100 object-fit-cover" />
+              {{/if}}
+            </div>
+            <div class="fw-medium small">{{productName}} (x{{quantity}})</div>
+          </div>
+          <div class="fw-semibold small font-mono-num">{{formatCurrency lineTotal}}</div>
+        </div>
+      {{/each}}
+    </div>
+
+    <div class="border-top pt-3 mb-3">
+      <div class="d-flex justify-content-between small mb-1">
+        <span class="text-secondary">Subtotal</span>
+        <span class="font-mono-num">{{formatCurrency order.subtotal}}</span>
+      </div>
+      <div class="d-flex justify-content-between small mb-2">
+        <span class="text-secondary">ITBIS ({{order.itbisRate}}%)</span>
+        <span class="font-mono-num">{{formatCurrency order.itbisAmount}}</span>
+      </div>
+      <div class="d-flex justify-content-between fw-bold">
+        <span>Total</span>
+        <span class="font-mono-num">{{formatCurrency order.total}}</span>
+      </div>
+    </div>
+
+    {{#if (eq order.status 'Pending')}}
+      <form method="POST" action="/commerce/orders/{{order.id}}/assign-delivery" class="m-0">
+        <button type="submit" class="btn btn-app-primary w-100 py-2">Asignar delivery</button>
+      </form>
+    {{/if}}
+  </div>
+</div>

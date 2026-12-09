@@ -1,0 +1,103 @@
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h4 fw-bold mb-1">Mantenimiento de administradores</h1>
+      <p class="small text-secondary mb-0">Total registrados: <span class="fw-semibold font-mono-num">{{pagination.totalCount}}</span></p>
+    </div>
+    <a href="/admin/admins/create" class="btn btn-app-primary">+ Nuevo administrador</a>
+  </div>
+
+  <form method="GET" action="/admin/admins" class="app-surface-card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label for="search" class="form-label small fw-semibold mb-1">Buscar</label>
+        <input type="text" id="search" name="search" value="{{filters.search}}" class="form-control form-control-sm" placeholder="Nombre, cédula, usuario o correo..." />
+      </div>
+      <div class="col-md-2">
+        <label for="isActive" class="form-label small fw-semibold mb-1">Estado</label>
+        <select id="isActive" name="isActive" class="form-select form-select-sm">
+          <option value="">Todos</option>
+          <option value="true" {{#if (eq filters.isActive 'true')}}selected{{/if}}>Activos</option>
+          <option value="false" {{#if (eq filters.isActive 'false')}}selected{{/if}}>Inactivos</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="sortBy" class="form-label small fw-semibold mb-1">Ordenar por</label>
+        <select id="sortBy" name="sortBy" class="form-select form-select-sm">
+          <option value="createdAt" {{#if (eq filters.sortBy 'createdAt')}}selected{{/if}}>Fecha creación</option>
+          <option value="firstName" {{#if (eq filters.sortBy 'firstName')}}selected{{/if}}>Nombre</option>
+          <option value="lastName" {{#if (eq filters.sortBy 'lastName')}}selected{{/if}}>Apellido</option>
+          <option value="email" {{#if (eq filters.sortBy 'email')}}selected{{/if}}>Correo</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="sortDirection" class="form-label small fw-semibold mb-1">Dirección</label>
+        <select id="sortDirection" name="sortDirection" class="form-select form-select-sm">
+          <option value="DESC" {{#if (eq filters.sortDirection 'DESC')}}selected{{/if}}>Descendente</option>
+          <option value="ASC" {{#if (eq filters.sortDirection 'ASC')}}selected{{/if}}>Ascendente</option>
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-sm btn-app-primary w-100">Filtrar</button>
+        <a href="/admin/admins" class="btn btn-sm btn-outline-secondary">Limpiar</a>
+      </div>
+    </div>
+  </form>
+
+  {{#if admins.length}}
+    <div class="d-flex flex-column gap-3">
+      {{#each admins}}
+        <div class="app-surface-card p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <div class="fw-bold">
+              {{firstName}} {{lastName}}
+              {{#if isDefaultAdmin}}<span class="small text-primary fw-semibold">(Por defecto)</span>{{/if}}
+              {{#if isSelf}}<span class="small text-secondary fw-normal">(Tu cuenta actual)</span>{{/if}}
+            </div>
+            <div class="small text-secondary">
+              Usuario: @{{userName}} · Cédula: {{nationalId}} · Correo: {{email}}
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span class="small fw-semibold me-2 {{#if isActive}}text-success{{else}}text-danger{{/if}}">
+              {{#if isActive}}Activo{{else}}Inactivo{{/if}}
+            </span>
+
+            {{#if canModify}}
+              <a href="/admin/admins/{{id}}/edit" class="btn btn-sm btn-outline-primary">Editar</a>
+              <a
+                href="/admin/admins/{{id}}/toggle"
+                class="btn btn-sm {{#if isActive}}btn-outline-danger{{else}}btn-outline-success{{/if}}"
+              >
+                {{#if isActive}}Inactivar{{else}}Activar{{/if}}
+              </a>
+            {{else}}
+              <span class="small text-secondary">Cuenta protegida</span>
+            {{/if}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    {{#if (gt pagination.totalPages 1)}}
+      <nav class="mt-4 d-flex justify-content-between align-items-center" aria-label="Paginación">
+        <span class="small text-secondary">
+          Página {{pagination.page}} de {{pagination.totalPages}}
+        </span>
+        <div class="d-flex gap-2">
+          {{#if pagination.prevUrl}}
+            <a href="{{pagination.prevUrl}}" class="btn btn-sm btn-outline-secondary">Anterior</a>
+          {{/if}}
+          {{#if pagination.nextUrl}}
+            <a href="{{pagination.nextUrl}}" class="btn btn-sm btn-outline-secondary">Siguiente</a>
+          {{/if}}
+        </div>
+      </nav>
+    {{/if}}
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No se encontraron administradores con los filtros aplicados.
+    </div>
+  {{/if}}
+</div>

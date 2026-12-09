@@ -1,0 +1,26 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="app-surface-card p-4 text-center">
+        <h1 class="h4 fw-bold mb-3">
+          {{#if targetAdmin.isActive}}
+            ¿Está seguro que desea inactivar este usuario?
+          {{else}}
+            ¿Está seguro que desea activar este usuario?
+          {{/if}}
+        </h1>
+        <p class="text-secondary small mb-4">
+          Administrador: <strong>{{targetAdmin.firstName}} {{targetAdmin.lastName}}</strong> (@{{targetAdmin.userName}})
+        </p>
+
+        <form method="POST" action="/admin/admins/{{targetAdmin.id}}/toggle" class="d-flex justify-content-center gap-3">
+          <input type="hidden" name="isActive" value="{{#if targetAdmin.isActive}}false{{else}}true{{/if}}" />
+          <a href="/admin/admins" class="btn btn-outline-secondary px-4">Cancelar</a>
+          <button type="submit" class="btn {{#if targetAdmin.isActive}}btn-danger{{else}}btn-success{{/if}} px-4">
+            Aceptar
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

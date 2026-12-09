@@ -1,0 +1,38 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 fw-bold mb-0">Mantenimiento de productos</h1>
+    <a href="/commerce/products/create" class="btn btn-app-primary">+ Nuevo producto</a>
+  </div>
+
+  {{#if products.length}}
+    <div class="row g-3">
+      {{#each products}}
+        <div class="col-md-6">
+          <div class="app-surface-card p-3 h-100 d-flex justify-content-between gap-3">
+            <div class="d-flex gap-3 min-w-0">
+              <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 78px; height: 78px;">
+                {{#if (safeImgUrl photo)}}
+                  <img src="{{safeImgUrl photo}}" alt="{{name}}" class="w-100 h-100 object-fit-cover" />
+                {{/if}}
+              </div>
+              <div class="min-w-0">
+                <div class="fw-bold text-truncate">{{name}}</div>
+                <div class="small text-secondary mb-1">{{description}}</div>
+                <div class="small fw-semibold text-primary">{{categoryName}}</div>
+                <div class="fw-bold font-mono-num mt-1">{{formatCurrency price}}</div>
+              </div>
+            </div>
+            <div class="d-flex flex-column gap-2 flex-shrink-0">
+              <a href="/commerce/products/{{id}}/edit" class="btn btn-sm btn-outline-primary">Editar</a>
+              <a href="/commerce/products/{{id}}/delete" class="btn btn-sm btn-outline-danger">Eliminar</a>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No tienes productos creados todavía.
+    </div>
+  {{/if}}
+</div>

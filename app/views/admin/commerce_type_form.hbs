@@ -1,0 +1,47 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="app-surface-card p-4">
+        <h1 class="h4 fw-bold mb-3">{{#if isEdit}}Editar tipo de comercio{{else}}Crear tipo de comercio{{/if}}</h1>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        {{#if (and isEdit (safeImgUrl form.icon))}}
+          <div class="mb-3 d-flex align-items-center gap-3">
+            <img
+              src="{{safeImgUrl form.icon}}"
+              alt="Icono actual"
+              class="rounded-3 object-fit-cover border"
+              style="width: 64px; height: 64px;"
+            />
+            <span class="small text-secondary">Icono actual</span>
+          </div>
+        {{/if}}
+
+        <form method="POST" action="{{actionUrl}}" enctype="multipart/form-data" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="name" class="form-label small fw-semibold">Nombre</label>
+            <input type="text" id="name" name="name" value="{{form.name}}" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="description" class="form-label small fw-semibold">Descripción</label>
+            <textarea id="description" name="description" rows="3" class="form-control" required>{{form.description}}</textarea>
+          </div>
+          <div class="col-12">
+            <label for="icon" class="form-label small fw-semibold">Icono del tipo de comercio (opcional)</label>
+            <input type="file" id="icon" name="icon" accept="image/*" class="form-control" />
+          </div>
+
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/admin/commerce-types" class="btn btn-outline-secondary">Volver atrás</a>
+            <button type="submit" class="btn btn-app-primary px-4">
+              {{#if isEdit}}Guardar cambios{{else}}Crear tipo{{/if}}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="app-surface-card p-4 p-md-5">
+        <h1 class="h4 fw-bold mb-1">Registro de Comercio</h1>
+        <p class="small text-secondary mb-4">Crea tu comercio en AppCenar y activa tu cuenta mediante el enlace enviado a tu correo.</p>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        <form method="POST" action="/register/commerce" enctype="multipart/form-data" class="row g-3" novalidate>
+          <div class="col-12">
+            <label for="commerceName" class="form-label small fw-semibold">Nombre del comercio</label>
+            <input type="text" id="commerceName" name="commerceName" value="{{form.commerceName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label small fw-semibold">Teléfono</label>
+            <input type="text" id="phone" name="phone" value="{{form.phone}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label small fw-semibold">Correo electrónico</label>
+            <input type="email" id="email" name="email" value="{{form.email}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="userName" class="form-label small fw-semibold">Nombre de usuario</label>
+            <input type="text" id="userName" name="userName" value="{{form.userName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="commerceTypeId" class="form-label small fw-semibold">Tipo de comercio</label>
+            <select id="commerceTypeId" name="commerceTypeId" class="form-select" required>
+              <option value="">Selecciona un tipo...</option>
+              {{#each commerceTypes}}
+                <option value="{{id}}" {{#if (eq id ../form.commerceTypeId)}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="openingTime" class="form-label small fw-semibold">Hora de apertura</label>
+            <input type="time" id="openingTime" name="openingTime" value="{{form.openingTime}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="closingTime" class="form-label small fw-semibold">Hora de cierre</label>
+            <input type="time" id="closingTime" name="closingTime" value="{{form.closingTime}}" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="logo" class="form-label small fw-semibold">Logo del comercio</label>
+            <input type="file" id="logo" name="logo" accept="image/*" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="password" class="form-label small fw-semibold">Contraseña</label>
+            <input type="password" id="password" name="password" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="confirmPassword" class="form-label small fw-semibold">Confirmar contraseña</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required />
+          </div>
+
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/login" class="btn btn-outline-secondary">Volver al login</a>
+            <button type="submit" class="btn btn-app-primary px-4">Registrar comercio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

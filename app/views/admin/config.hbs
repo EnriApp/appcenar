@@ -1,0 +1,27 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h4 fw-bold mb-1">Mantenimiento de configuración</h1>
+    <p class="small text-secondary mb-0">Parámetros globales utilizados en el cálculo de pedidos.</p>
+  </div>
+
+  {{#if configurations.length}}
+    <div class="d-flex flex-column gap-3">
+      {{#each configurations}}
+        <div class="app-surface-card p-3 d-flex justify-content-between align-items-center gap-3">
+          <div>
+            <div class="fw-bold">{{key}}</div>
+            <div class="small text-secondary">{{description}}</div>
+          </div>
+          <div class="d-flex align-items-center gap-3 flex-shrink-0">
+            <span class="h5 fw-bold font-mono-num mb-0">{{value}}{{#if (eq key 'ITBIS')}}%{{/if}}</span>
+            <a href="/admin/configurations/{{key}}/edit" class="btn btn-sm btn-outline-primary">Editar</a>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No hay configuraciones disponibles.
+    </div>
+  {{/if}}
+</div>

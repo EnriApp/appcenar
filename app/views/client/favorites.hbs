@@ -1,0 +1,37 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h4 fw-bold mb-1">Favoritos</h1>
+    <p class="small text-secondary mb-0">Pide a donde más te gusta</p>
+  </div>
+
+  {{#if favorites.length}}
+    <div class="d-flex flex-column gap-3">
+      {{#each favorites}}
+        <div class="app-surface-card p-3 d-flex align-items-center justify-content-between gap-3">
+          <a
+            href="/client/commerces/{{commerceId}}"
+            class="d-flex align-items-center gap-3 text-decoration-none text-dark flex-grow-1 min-w-0"
+          >
+            <div class="rounded-3 overflow-hidden bg-light flex-shrink-0" style="width: 58px; height: 58px;">
+              {{#if (safeImgUrl logo)}}
+                <img src="{{safeImgUrl logo}}" alt="{{name}}" class="w-100 h-100 object-fit-cover" />
+              {{/if}}
+            </div>
+            <div class="min-w-0">
+              <div class="fw-bold text-truncate">{{name}}</div>
+              <div class="small text-secondary">{{commerceTypeName}}</div>
+            </div>
+          </a>
+
+          <form method="POST" action="/client/favorites/{{commerceId}}/remove" class="m-0 flex-shrink-0">
+            <button type="submit" class="btn btn-sm btn-app-primary">Remover</button>
+          </form>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No tienes comercios marcados como favoritos todavía.
+    </div>
+  {{/if}}
+</div>

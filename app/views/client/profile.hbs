@@ -1,0 +1,50 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="app-surface-card p-4 p-md-5">
+        <h1 class="h4 fw-bold mb-1">Mi perfil</h1>
+        <p class="small text-secondary mb-4">Actualiza tus datos personales.</p>
+
+        {{#if errorMessage}}
+          <div class="alert alert-danger py-2 small">{{errorMessage}}</div>
+        {{/if}}
+
+        {{#if (safeImgUrl form.profilePhoto)}}
+          <div class="mb-3 d-flex align-items-center gap-3">
+            <img
+              src="{{safeImgUrl form.profilePhoto}}"
+              alt="Foto actual"
+              class="rounded-circle object-fit-cover border"
+              style="width: 64px; height: 64px;"
+            />
+            <span class="small text-secondary">Foto actual</span>
+          </div>
+        {{/if}}
+
+        <form method="POST" action="/client/profile" enctype="multipart/form-data" class="row g-3" novalidate>
+          <div class="col-md-6">
+            <label for="firstName" class="form-label small fw-semibold">Nombre</label>
+            <input type="text" id="firstName" name="firstName" value="{{form.firstName}}" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label for="lastName" class="form-label small fw-semibold">Apellido</label>
+            <input type="text" id="lastName" name="lastName" value="{{form.lastName}}" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="phone" class="form-label small fw-semibold">Teléfono</label>
+            <input type="text" id="phone" name="phone" value="{{form.phone}}" class="form-control" required />
+          </div>
+          <div class="col-12">
+            <label for="profilePhoto" class="form-label small fw-semibold">Foto de usuario (opcional)</label>
+            <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" class="form-control" />
+          </div>
+
+          <div class="col-12 d-flex justify-content-between pt-2">
+            <a href="/client/home" class="btn btn-outline-secondary">Volver atrás</a>
+            <button type="submit" class="btn btn-app-primary px-4">Guardar cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

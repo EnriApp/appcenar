@@ -1,0 +1,36 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">Hola, {{currentUser.firstName}}. ¿Qué vas a pedir hoy?</h1>
+    <p class="text-secondary small mb-0">Selecciona una categoría para explorar los comercios disponibles.</p>
+  </div>
+
+  {{#if commerceTypes.length}}
+    <div class="row g-3">
+      {{#each commerceTypes}}
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <a
+            href="/client/commerces?typeId={{id}}"
+            class="app-surface-card app-surface-interactive d-block text-decoration-none text-dark h-100 overflow-hidden"
+          >
+            <div class="ratio ratio-4x3 bg-light">
+              {{#if (safeImgUrl icon)}}
+                <img src="{{safeImgUrl icon}}" alt="{{name}}" class="w-100 h-100 object-fit-cover" />
+              {{else}}
+                <div class="d-flex align-items-center justify-content-center h-100 text-secondary fw-semibold small">
+                  {{name}}
+                </div>
+              {{/if}}
+            </div>
+            <div class="p-2 text-center">
+              <div class="fw-semibold small text-truncate">{{name}}</div>
+            </div>
+          </a>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="app-surface-card p-4 text-center text-secondary">
+      No hay tipos de comercios disponibles en este momento.
+    </div>
+  {{/if}}
+</div>
